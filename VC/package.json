@@ -1,0 +1,14 @@
+{
+  "name": "vc-module",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/VC.js",
+  "scripts": {
+    "test": "npm run build && node --test tests/VC.test.js",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.0.0"
+  }
+}

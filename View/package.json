@@ -1,0 +1,58 @@
+{
+  "name": "urban-transport-simulation",
+  "version": "1.0.0",
+  "description": "Симуляция городской транспортной системы",
+  "author": "Student",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "test": "node --test Tests/Tests.test.js",
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "build:all": "node scripts/build-all.mjs",
+    "build:engine": "node scripts/build-engine.mjs"
+  },
+  "build": {
+    "appId": "com.mai.urbantransportsim",
+    "productName": "TransportSimulation",
+    "icon": "resources/icons/icon.png",
+    "forceCodeSigning": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "**/*",
+      "!resources/**"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bin",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "identity": null
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  },
+  "dependencies": {
+    "vc-module": "file:../VC"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}

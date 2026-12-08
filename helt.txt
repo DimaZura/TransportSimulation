@@ -1,0 +1,19 @@
+Команды выполняются из папки Project.
+
+# Скомпилировать движок C++ в режиме Release и скопировать его в View/resources/bin
+npm --prefix View run build:engine
+
+# Запустить тесты движка C++ после его сборки
+ctest --test-dir Simulation_of_the_urban_transport_system/build-release -C Release --output-on-failure
+
+# Скомпилировать VC из TypeScript в JavaScript (результат в VC/dist)
+npm --prefix VC run build
+
+# Запустить тесты VC (компиляция выполняется автоматически)
+npm --prefix VC test
+
+# Запустить тесты View
+npm --prefix View test
+
+# Выполнить полную сборку движка, VC и приложения Electron (результат в View/release)
+npm --prefix View run build:all

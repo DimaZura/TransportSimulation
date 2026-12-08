@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Политика безопасности Electron: разрешаем только локальные скрипты и инлайн-стили -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;"
+  >
+  <title>Симуляция Городской Транспортной Системы</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f8f9fa;
+      color: #1d2939;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Шапка приложения */
+    header {
+      background-color: #ffffff;
+      padding: 10px 20px;
+      border-bottom: 1px solid #eaecf0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #101828;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .log-toggle-btn {
+      background: #f2f4f7;
+      border: 1px solid #d0d5dd;
+      color: #344054;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .log-toggle-btn:hover {
+      background: #e4e7ec;
+    }
+
+    /* Основная область визуализации автоматически занимает оставшуюся высоту */
+    main {
+      flex: 1;
+      min-height: 0;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #canvas-container {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #d0d5dd;
+      border-radius: 8px;
+      box-shadow: inset 0px 2px 4px rgba(0, 0, 0, 0.02);
+      position: relative;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Панель логов C++-движка */
+    .engine-console {
+      height: 150px;
+      flex-shrink: 0;
+      background-color: #101828;
+      color: #e4e7ec;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #344054;
+    }
+
+    .engine-console.hidden {
+      display: none;
+    }
+
+    .engine-console-header {
+      background-color: #1d2939;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #98a2b3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #344054;
+    }
+
+    .engine-console-clear {
+      background: transparent;
+      border: none;
+      color: #98a2b3;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .engine-console-clear:hover {
+      color: #ffffff;
+    }
+
+    #engineLogs {
+      flex: 1;
+      padding: 8px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка с названием системы -->
+  <header>
+    <h1>Визуализация транспортной сети и агломерации</h1>
+    <div class="header-actions">
+      <button type="button" class="log-toggle-btn" id="toggleLogsBtn">
+        Логи движка
+      </button>
+    </div>
+  </header>
+
+  <!-- Основная область визуализации и консоль вывода -->
+  <main>
+    <div id="canvas-container">
+      <canvas id="networkCanvas"></canvas>
+    </div>
+
+    <section class="engine-console hidden" id="engineConsole">
+      <div class="engine-console-header">
+        <span>Вывод C++-движка</span>
+        <button type="button" class="engine-console-clear" id="clearLogsBtn">
+          Очистить
+        </button>
+      </div>
+      <div id="engineLogs"></div>
+    </section>
+  </main>
+
+  <!-- Подключение клиентского скрипта интерфейса (Renderer Process) -->
+  <script type="module" src="./renderer.js"></script>
+
+</body>
+</html>

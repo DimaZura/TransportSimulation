@@ -1,0 +1,26 @@
+# Локальные настройки и временные файлы
+.DS_Store
+.idea/
+~$*
+.env
+.env.*
+!.env.example
+
+# Зависимости и результат компиляции TypeScript
+node_modules/
+/VC/dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# Каталоги сборки CMake
+/Simulation_of_the_urban_transport_system/build/
+/Simulation_of_the_urban_transport_system/build-*/
+/Simulation_of_the_urban_transport_system/cmake-build-*/
+
+# Упакованное приложение и копия движка для Electron
+/View/release/
+/View/resources/bin/
+
+# Результаты моделирования
+/data/*/output.txt
+/Simulation_of_the_urban_transport_system/Result/
